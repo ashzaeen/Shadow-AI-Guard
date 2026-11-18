@@ -1,2 +1,2 @@
-# shield-ai-guard
+# Shadow AI Guard
 Work in progress
