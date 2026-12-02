@@ -26,12 +26,20 @@ function start() {
   }
 
   let policy: Policy = DEFAULT_POLICY;
+  // Rules saved from the sample console live in this browser only; they never touch the company policy.
+  const local = (): Policy | null => {
+    try { const raw = localStorage.getItem("sg-sample-policy"); return raw ? parsePolicy(JSON.parse(raw)) : null; } catch { return null; }
+  };
+  let usingLocal = false;
   const describe = () => {
     const a = policy.actions;
     const markers = policy.markers.length ? `, ${policy.markers.length} Company Marker${policy.markers.length === 1 ? "" : "s"}` : "";
-    say(`Demo Guard Active (No Extension Needed). Current Rules: Personal Data: ${titleCase(a.personal)}, Secrets: ${titleCase(a.secret)}, Source Code: ${titleCase(a.code)}${markers}.`);
+    say(`Demo Guard Active (No Extension Needed). Current Rules: Personal Data: ${titleCase(a.personal)}, Secrets: ${titleCase(a.secret)}, Source Code: ${titleCase(a.code)}${markers}.${usingLocal ? " (Your Sample Rules, This Browser Only)" : ""}`);
   };
   const refresh = async () => {
+    const mine = local();
+    if (mine) { policy = mine; usingLocal = true; describe(); return; }
+    usingLocal = false;
     try {
       const res = await fetch("/api/policy", { cache: "no-store" });
       const p = res.ok ? parsePolicy(await res.json()) : null;

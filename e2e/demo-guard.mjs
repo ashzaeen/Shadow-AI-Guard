@@ -82,6 +82,23 @@ const after = await eventCount();
 check("the demo's events were logged (counts only)", after - before >= 3, `${before} -> ${after}`);
 check("default rules restored", (await setPolicy({ personal: "redact", secret: "block", code: "warn" }, [])) === 200);
 
+// Sample console edits (no token) carry over to the demo chat, in this browser only.
+const con = await ctx.newPage();
+await con.goto(BASE + "/admin?sample=1");
+await con.selectOption('select[aria-label="Action for Personal Data"]', "block");
+await con.click("text=Save Policy");
+await con.waitForSelector("text=Sample Rules Saved");
+check("sample console saves without a token", true);
+await openChat();
+check("demo chat follows the sample rules", /Personal Data: Block/.test(await status()) && /Your Sample Rules/.test(await status()), await status());
+await send("Email " + EMAIL);
+await sleep(800);
+check("personal data is now blocked in the demo", ((await provider()).join(" ")).includes(EMAIL) === false && !(await provider()).some((t) => t.includes("[EMAIL_1]")));
+await con.click("text=Reset to Company Rules");
+await sleep(1200);
+await openChat();
+check("reset returns the demo to the company rules", /Personal Data: Redact/.test(await status()) && !/Your Sample Rules/.test(await status()), await status());
+
 const failed = results.filter((x) => !x).length;
 console.log(`\n${results.length - failed}/${results.length} demo-guard checks passed`);
 await browser.close();

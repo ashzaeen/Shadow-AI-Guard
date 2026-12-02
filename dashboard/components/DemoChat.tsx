@@ -88,9 +88,9 @@ export default function DemoChat() {
         </section>
         <section className="panel panel-pad">
           <h2 className="card-title">Change the Rules</h2>
-          <p className="small muted">The guard reads the company rules from the admin console every few seconds. Switch Personal Data to Block, then send the same message again.</p>
+          <p className="small muted">The guard reads the rules every few seconds. Edit them in the sample console: no token needed, and your changes stay in this browser. Switch Personal Data to Block, then send the same message again.</p>
           <div className="row" style={{ marginTop: 12 }}>
-            <a className="btn small" href="/admin">Open the Console <Icon.Arrow /></a>
+            <a className="btn small" href="/admin?sample=1">Open the Console <Icon.Arrow /></a>
             <a className="btn ghost small" href="/setup">Install the Extension</a>
           </div>
         </section>

@@ -32,6 +32,11 @@ function Rules({ token, locked }: { token: string; locked: boolean }) {
 
   async function save() {
     if (!draft) return;
+    if (locked) {
+      localStorage.setItem("sg-sample-policy", JSON.stringify(draft));
+      setMsg({ ok: true, t: "Sample Rules Saved in This Browser. The live demo chat now uses them." });
+      return;
+    }
     const r = await fetch("/api/policy", { method: "PUT", headers: { "content-type": "application/json", "x-admin-token": token }, body: JSON.stringify(draft) });
     if (r.ok) { setPolicy(await r.json()); setMsg({ ok: true, t: "Rules Saved. Extensions and the demo pick them up within seconds." }); }
     else setMsg({ ok: false, t: r.status === 401 ? "Enter the admin token above to save rules." : "Could not save: the rules are not valid." });
@@ -69,8 +74,9 @@ function Rules({ token, locked }: { token: string; locked: boolean }) {
           </label>
         </div>
         <div className="row" style={{ marginTop: 16 }}>
-          <button className="btn" onClick={save} disabled={locked}>Save Policy</button>
-          {locked && <span className="small muted">Sample mode is read-only. Open the real console to edit rules.</span>}
+          <button className="btn" onClick={save}>Save Policy</button>
+          {locked && <button className="btn secondary" type="button" onClick={() => { localStorage.removeItem("sg-sample-policy"); location.reload(); }}>Reset to Company Rules</button>}
+          {locked && <span className="small muted">Sample mode: saved only in this browser, and the live demo chat uses it. The company rules are not changed.</span>}
           {msg && <span className="small" role="status" style={{ color: msg.ok ? "var(--custody)" : "var(--seal-deep)", fontWeight: 600 }}>{msg.t}</span>}
         </div>
       </section>
