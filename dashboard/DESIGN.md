@@ -1,24 +1,23 @@
-# Design System: Chain of Custody
+# Design System: Console
 
-Shadow AI Guard treats a sensitive message like evidence: sealed on the device, tagged, and logged by count. The live reference is the `/design` page; tokens live in `app/globals.css`; components in `components/`.
+Built with Hallmark (theme Console, genre modern-minimal, shape Map / Diagram). Tokens live in `dashboard/app/tokens.css`, shared rules in `base.css`, components in `globals.css`; the stamp at the top of `globals.css` records every decision and waiver.
 
 ## World
-Clear evidence-bag ground, label-stock panels, graphite ink, one committed seal red used as tamper-tape bands and the Block state. Signature object: the evidence tag (punched hole, ruled mono fields). Signature move: a redaction bar stamped in from the left when a value is sealed.
+A graphite instrument. Three stepped ground colors, pale ink, 1px hairline panels. Amber means a person (the one primary control, the employee's choice). Cool blue means an instrument (what the system measured, redaction bars, report values). Green and red appear only for status: Allow and Block.
 
-## Tokens
-- Color: bag `#edf1f3`, label `#ffffff`, ink `#12171c`, ink-2 `#48535e`, rule `#c5cfd6`, seal `#d4231b`, custody `#17613f`, caution `#f5b800`.
-- Type: Archivo (width axis, 800) for display and headings; Public Sans for body; Chivo Mono only for tag fields, logs, placeholders. Scale ratio 1.25 from 16px; display clamps to 3.4rem.
-- Space: 4px base (4, 8, 12, 16, 24, 32, 48, 64, 96). Radius 2, 6, 12. Shadow: 1px edge plus soft offset blur. One easing curve, `cubic-bezier(0.16, 1, 0.3, 1)`.
+## Signature
+The live map on the landing page: a message travels from what the employee types, through the guard on the device, to what the AI receives, with a branch labelled "counts only" down to what the dashboard receives. It runs the real detector and policy code.
+
+## Type
+Host Grotesk 400 and 500 for everything a person reads; Atkinson Hyperlegible Mono for what the system wrote (log rows, counts, placeholders, timestamps). Title Case for all interface text; no all-caps or tracked labels.
 
 ## Rules
-- Color means state: red held, amber decide, green verified. Never color alone: badges carry an icon and a word.
-- All interface text is Title Case. No `text-transform`.
-- Operate surfaces (`/demo`, `/admin`, `/setup`) use standard controls: tables, selects, tabs, buttons. The world supplies type, palette, density and the tag.
-- Report buckets under k people are hatched, never drawn small.
-- No invented customers, figures, testimonials or pricing. Stage label: Public Beta.
+- Colors and fonts only through tokens. No shadows, glows or gradients on surfaces.
+- One amber primary action per view; secondary actions are outlined.
+- A rule's outcome is never shown by color alone: Redact, Block, Warn and Allow each carry an icon and a word.
+- Report buckets under k people are hatched, never drawn as a small number.
+- No invented customers, figures or testimonials. Stage label: Public Beta.
+- Motion: redaction bars stamp in once; everything else answers input. Reduced motion is respected.
 
-## Components
-Buttons (primary, secondary, ghost, small, disabled), state badges, chips, segmented control, evidence tag, redaction bar, tamper tape, ledger table, notices, panels, stepper, bar report, app bar, site nav and footer.
-
-## Motion
-Tape drifts in the header; redaction bars stamp in; everything else responds to input. All motion stops under `prefers-reduced-motion`.
+## Notes
+`/design` (local development only) still documents the previous Chain of Custody system and needs rewriting.

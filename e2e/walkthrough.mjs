@@ -131,7 +131,7 @@ await sleep(600);
 check("company marker triggers warn (message held)", (await provider()).length === 0 && (await bannerShown()));
 await page.screenshot({ path: join(SHOTS, "3-warn.png") });
 // keyboard: Tab to "Send anyway" inside the (closed) banner, press Enter
-await page.focus("footer li:last-child a >> nth=-1"); // the banner is appended after the page, so it is next in Tab order
+await page.focus("footer a >> nth=-1"); // the banner is appended after the page, so it is next in Tab order
 await page.keyboard.press("Tab"); // banner: Send anyway
 await page.keyboard.press("Enter");
 await sleep(800);
