@@ -138,10 +138,14 @@ export const gemini = createAdapter({
 
 export const sandbox = createAdapter({ id: "sandbox", inputs: ["#prompt"], sends: ["#send"], heuristics: false });
 
-export function pickAdapter(host: string, path: string): Adapter | null {
+// The dashboard this build reports to (set at build time); its /sandbox page is the test chat.
+declare const __DASHBOARD_URL__: string | undefined;
+const DASHBOARD_HOST = typeof __DASHBOARD_URL__ === "string" ? new URL(__DASHBOARD_URL__).hostname : "localhost";
+
+export function pickAdapter(host: string, path: string, dashboardHost: string = DASHBOARD_HOST): Adapter | null {
   if (host === "chatgpt.com" || host === "chat.openai.com") return chatgpt;
   if (host === "claude.ai") return claude;
   if (host === "gemini.google.com") return gemini;
-  if (host === "localhost" && path.startsWith("/sandbox")) return sandbox;
+  if ((host === "localhost" || host === dashboardHost) && path.startsWith("/sandbox")) return sandbox;
   return null;
 }

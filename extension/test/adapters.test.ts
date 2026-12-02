@@ -94,4 +94,9 @@ describe("pickAdapter", () => {
     expect(pickAdapter("localhost", "/sandbox/index.html")!.id).toBe("sandbox");
     expect(pickAdapter("example.com", "/")).toBeNull();
   });
+  it("treats the built-for dashboard host as the sandbox, and only its /sandbox page", () => {
+    expect(pickAdapter("my-app.vercel.app", "/sandbox/index.html", "my-app.vercel.app")!.id).toBe("sandbox");
+    expect(pickAdapter("my-app.vercel.app", "/", "my-app.vercel.app")).toBeNull();
+    expect(pickAdapter("other.vercel.app", "/sandbox/index.html", "my-app.vercel.app")).toBeNull();
+  });
 });
