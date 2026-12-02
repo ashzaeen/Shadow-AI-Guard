@@ -1,0 +1,11 @@
+node_modules
+dist
+.next
+*.db
+e2e/.shots
+dashboard/.env.local
+dashboard/public/downloads
+.playwright-mcp
+*.log
+*.tsbuildinfo
+Honors Project Proposal*.pdf

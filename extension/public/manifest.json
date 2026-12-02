@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Shadow AI Guard",
+  "version": "0.1.0",
+  "description": "Keeps sensitive company data out of public AI tools. Checks happen on your device; only metadata is logged.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "http://localhost:3000/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "http://localhost:3000/sandbox/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "transparency.html", "default_title": "What Shadow AI Guard Monitors" },
+  "options_page": "transparency.html"
+}

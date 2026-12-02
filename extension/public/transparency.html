@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shadow AI Guard: What Is Monitored</title>
+<style>
+  body{font:14px/1.5 system-ui,sans-serif;margin:0;padding:16px;min-width:520px;max-width:760px;color:#1c1b1f}
+  h1{font-size:18px;margin:0 0 4px} h2{font-size:15px;margin:18px 0 6px}
+  .lead{color:#555;margin:0 0 8px}
+  ul{margin:4px 0 4px 18px;padding:0}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:4px 8px;border-bottom:1px solid #e3e3e3}
+  th{background:#f5f5f2}
+  .no{color:#1a6b3c} .note{background:#f5f5f2;padding:8px 10px;border-radius:6px}
+  button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid #888;background:#f4f4f4;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Shadow AI Guard</h1>
+<p class="lead">This page tells you exactly what this extension does. It protects company data; it is not designed to watch you.</p>
+
+<h2>What Is Checked</h2>
+<ul>
+  <li>Text you <b>paste</b> or <b>send</b> in the AI chat box on ChatGPT, Claude, and Gemini (and the test sandbox).</li>
+  <li>The check runs <b>on your device</b>. The text itself is never sent to the company or to us.</li>
+  <li>It looks for three kinds of data: personal data, secrets/credentials, and source code.</li>
+</ul>
+
+<h2>What Is Logged</h2>
+<ul>
+  <li>Only: <b>time, which AI tool, kind of data, action taken, how many items, and a random install ID</b>.</li>
+  <li>The install ID is random, not your name or email, and it is used only so small groups can be hidden in reports.</li>
+</ul>
+
+<h2>What Is <span class="no">Never</span> Logged</h2>
+<ul>
+  <li>What you typed or pasted, the matched values, your prompts, or the AI's answers.</li>
+  <li>Page URLs, chat titles, keystrokes, other websites, or your identity.</li>
+</ul>
+
+<h2>Who Sees What</h2>
+<ul>
+  <li>Admins see totals by day, tool, and data type. Any breakdown reached by fewer than a minimum number of people is hidden, so no one can be singled out.</li>
+</ul>
+
+<h2>Current Company Rules</h2>
+<table id="policy"><tr><td>Loading…</td></tr></table>
+
+<h2>Your Recent Events (Stored on This Device)</h2>
+<table id="recent"><tr><td>Loading…</td></tr></table>
+<p><button id="clear">Clear My Local History</button></p>
+
+<p class="note"><b>Limits:</b> this is one layer of protection, not a guarantee. It can miss sensitive data (false negatives) and sometimes flags harmless text (false positives). It does not cover other apps, phones, or API use.</p>
+
+<script src="transparency.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="64" viewBox="0 0 440 64" role="img" aria-label="Download the Extension">
+  <rect x="1" y="1" width="438" height="62" rx="12" fill="#1f4d3a"/>
+  <g transform="translate(26 18)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2v20M5 14l9 9 9-9M2 28h24"/>
+  </g>
+  <text x="76" y="28" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#fff">Download the Extension</text>
+  <text x="76" y="48" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#cfe3d8">Chrome extension · .zip · 14 KB</text>
+</svg>
