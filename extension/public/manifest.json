@@ -21,7 +21,8 @@
         "https://chatgpt.com/*",
         "https://claude.ai/*",
         "https://gemini.google.com/*",
-        "http://localhost:3000/sandbox/*"
+        "http://localhost:3000/sandbox/*",
+        "http://localhost:3000/demo*"
       ],
       "js": [
         "content.js"

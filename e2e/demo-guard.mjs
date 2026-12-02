@@ -23,7 +23,7 @@ const chat = await ctx.newPage();
 const provider = () => chat.$$eval("#received pre", (els) => els.map((e) => e.textContent));
 const replies = () => chat.$$eval(".assistant-msg", (els) => els.map((e) => e.textContent));
 const status = () => chat.textContent("#guard-status");
-async function openChat() { await chat.goto(BASE + "/sandbox/index.html"); await chat.waitForFunction(() => /Demo Guard Active/.test(document.getElementById("guard-status")?.textContent || ""), null, { timeout: 15000 }); }
+async function openChat() { await chat.goto(BASE + "/demo"); await chat.waitForFunction(() => /Demo Guard Active/.test(document.getElementById("guard-status")?.textContent || ""), null, { timeout: 15000 }); }
 async function send(text) { await chat.fill("#prompt", text); await chat.click("#send"); }
 
 check("default rules applied before the test", (await setPolicy({ personal: "redact", secret: "block", code: "warn" }, [])) === 200);
@@ -46,7 +46,7 @@ await chat.fill("#prompt", "");
 // 2. admin changes the rule in the dashboard UI -> the open demo follows
 const dash = await ctx.newPage();
 if (TOKEN) await dash.addInitScript((t) => sessionStorage.setItem("sg-token", t), TOKEN);
-await dash.goto(BASE); await dash.waitForSelector("tr:has-text('Personal Data') select", { timeout: 15000 });
+await dash.goto(BASE + "/admin"); await dash.waitForSelector("tr:has-text('Personal Data') select", { timeout: 15000 });
 await dash.selectOption("tr:has-text('Personal Data') select", "block");
 await dash.click("button:has-text('Save Policy')"); await sleep(1500);
 check("dashboard saved the new rule", (await (await fetch(BASE + "/api/policy")).json()).actions.personal === "block");

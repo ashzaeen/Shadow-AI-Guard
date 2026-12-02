@@ -57,4 +57,5 @@ function start() {
 }
 
 // Give the extension (if installed) time to announce itself first.
-window.addEventListener("load", () => setTimeout(start, 1200));
+if (document.readyState === "complete") setTimeout(start, 1200);
+else window.addEventListener("load", () => setTimeout(start, 1200));

@@ -17,3 +17,7 @@ trailer/out
 
 *.local.txt
 dashboard/public/sandbox/demo-guard.js
+
+.impeccable/
+dashboard/.impeccable/review/
+dashboard/.impeccable/mocks/

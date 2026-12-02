@@ -146,6 +146,6 @@ export function pickAdapter(host: string, path: string, dashboardHost: string = 
   if (host === "chatgpt.com" || host === "chat.openai.com") return chatgpt;
   if (host === "claude.ai") return claude;
   if (host === "gemini.google.com") return gemini;
-  if ((host === "localhost" || host === dashboardHost) && path.startsWith("/sandbox")) return sandbox;
+  if ((host === "localhost" || host === dashboardHost) && (path.startsWith("/sandbox") || path.startsWith("/demo"))) return sandbox;
   return null;
 }

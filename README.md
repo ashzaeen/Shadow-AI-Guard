@@ -48,7 +48,7 @@ Prefer the command line? `npm install` then `npm run setup`, which does the same
 
 ### Try It
 
-Open the practice chat at <http://localhost:3000/sandbox/index.html>. It is a **fake AI**, so the demo does not depend on third-party pages that change often. Use fake data only.
+Open the practice chat at <http://localhost:3000/demo>. It is a **fake AI**, so the demo does not depend on third-party pages that change often. Use fake data only.
 
 **Things to try**
 

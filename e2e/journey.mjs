@@ -56,7 +56,7 @@ await page.screenshot({ path: join(here, ".shots", "setup-4-waiting.png") });
 
 // 4. use the practice chat in another tab; the guide should notice
 const chat = await ctx.newPage();
-await chat.goto(BASE + "/sandbox/index.html"); await sleep(1500);
+await chat.goto(BASE + "/demo"); await sleep(1500);
 await chat.fill("#prompt", "Email jane.doe@example.com about card 4111 1111 1111 1111");
 await chat.click("#send"); await sleep(2500);
 const sent = await chat.$$eval("#received pre", (e) => e.map((x) => x.textContent));

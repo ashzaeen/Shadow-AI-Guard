@@ -112,7 +112,7 @@ ${green("✓ Shadow AI Guard is running.")}
 
   Dashboard:   ${bold(URL_BASE)}
   Setup Guide: ${bold(URL_BASE + "/setup")}   ${dim("(opening now: it walks you through installing the extension)")}
-  Test Chat:   ${bold(URL_BASE + "/sandbox/index.html")}
+  Test Chat:   ${bold(URL_BASE + "/demo")}
 ${tokenShown ? `\n  Admin password: ${bold(tokenShown)}   ${dim("(also saved in dashboard/.env.local)")}\n` : ""}
 Leave this window open while you use it. Press ${bold("Ctrl+C")} to stop.
 `);

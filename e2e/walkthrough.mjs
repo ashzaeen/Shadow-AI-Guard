@@ -57,7 +57,7 @@ const provider = () => page.$$eval("#received pre", (els) => els.map((e) => e.te
 const replies = () => page.$$eval(".assistant-msg", (els) => els.map((e) => e.textContent));
 const bannerShown = () => page.evaluate(() => !!document.getElementById("shadowguard-banner-host"));
 async function fresh() {
-  await page.goto(BASE + "/sandbox/index.html");
+  await page.goto(BASE + "/demo");
   await sleep(1200); // content script + policy fetch
 }
 async function sendViaButton(text) { await page.fill("#prompt", text); await page.click("#send"); }
@@ -131,8 +131,7 @@ await sleep(600);
 check("company marker triggers warn (message held)", (await provider()).length === 0 && (await bannerShown()));
 await page.screenshot({ path: join(SHOTS, "3-warn.png") });
 // keyboard: Tab to "Send anyway" inside the (closed) banner, press Enter
-await page.focus("#prompt");
-await page.keyboard.press("Tab"); // Send button
+await page.focus("footer li:last-child a >> nth=-1"); // the banner is appended after the page, so it is next in Tab order
 await page.keyboard.press("Tab"); // banner: Send anyway
 await page.keyboard.press("Enter");
 await sleep(800);
@@ -178,7 +177,7 @@ if (extId) {
 // 9. dashboard view
 const d = await ctx.newPage();
 if (process.env.ADMIN_TOKEN_VALUE) await d.addInitScript((t) => sessionStorage.setItem("sg-token", t), process.env.ADMIN_TOKEN_VALUE);
-await d.goto(BASE);
+await d.goto(BASE + "/admin");
 await sleep(1500);
 await d.screenshot({ path: join(SHOTS, "5-dashboard.png"), fullPage: true });
 check("dashboard shows small-group notice for a single user", (await d.innerText("body")).includes("Fewer than 5 people"));
