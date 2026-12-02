@@ -42,7 +42,7 @@ export function SiteNav() {
 
 export function AppBar({ title, current }: { title: string; current: "demo" | "admin" | "setup" | "design" }) {
   const links: Array<[string, string, string]> = [
-    ["demo", "/demo", "Live Demo"], ["admin", "/admin", "Admin Console"], ["setup", "/setup", "Setup Guide"], ["design", "/design", "Design System"],
+    ["demo", "/demo", "Live Demo"], ["admin", "/admin", "Admin Console"], ["setup", "/setup", "Setup Guide"],
   ];
   return (
     <header className="appbar on-dark">
@@ -82,7 +82,6 @@ export function SiteFooter() {
             <ul>
               <li><a href="https://github.com/ashzaeen/Shadow-AI-Guard">Source on GitHub</a></li>
               <li><a href="https://github.com/ashzaeen/Shadow-AI-Guard/blob/main/docs/threat-model.md">Threat Model and Known Limits</a></li>
-              <li><a href="/design">Design System</a></li>
               <li><a href="https://github.com/ashzaeen/Shadow-AI-Guard/blob/main/LICENSE">MIT License</a></li>
             </ul>
           </div>

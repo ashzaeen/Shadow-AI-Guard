@@ -26,7 +26,7 @@
   --font-display: var(--f-display), "Arial Narrow", system-ui, sans-serif;
   --font-body: var(--f-body), system-ui, sans-serif;
   --font-tag: var(--f-tag), ui-monospace, monospace;
-  --t-xs: 0.8125rem;   /* 13 */
+  --t-xs: 0.84375rem;  /* 13.5 */
   --t-sm: 0.875rem;    /* 14 */
   --t-md: 1rem;        /* 16 */
   --t-lg: 1.25rem;     /* 20 */
@@ -492,3 +492,8 @@ code { font-size: max(13px, 0.86em); }
   .footer-in { padding: var(--s-7) 0 var(--s-5); }
   .hero { padding: var(--s-6) 0 var(--s-7); }
 }
+
+/* ---------- Fixes from the audit ---------- */
+@media (min-width: 1000px) and (max-width: 1699px) { html { font-size: 93%; } }
+@media (max-width: 820px) { .chain-row { grid-template-columns: 44px 1fr; } .chain-row p, .chain-where { grid-column: 2; } }
+.seal-bar { font-size: max(12.5px, 0.82em); }

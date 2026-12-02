@@ -1,7 +1,10 @@
+import { notFound } from "next/navigation";
 import { AppBar, SiteFooter } from "@/components/ui";
 import { Icon, StateBadge, TapeBand } from "@/components/icons";
 
-export const metadata = { title: "Shadow AI Guard: Design System" };
+export const metadata = { title: "Shadow AI Guard: Design System", robots: { index: false, follow: false } };
+// Internal reference: served only in local development, never on the deployed site.
+export const dynamic = "force-dynamic";
 
 const COLORS: Array<[string, string, string, string]> = [
   ["Bag", "--bag", "#edf1f3", "Page ground. A clear evidence bag."],
@@ -24,6 +27,7 @@ const TYPE: Array<[string, string, string, string]> = [
 const SPACE = [4, 8, 12, 16, 24, 32, 48, 64, 96];
 
 export default function DesignPage() {
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <>
       <AppBar title="Design System" current="design" />
