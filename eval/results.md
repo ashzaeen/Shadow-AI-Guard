@@ -29,4 +29,4 @@ Benign samples flagged: 0/400 (false positive rate 0.0%).
 | source_code | 60/60 (100.0%) |
 | marker | 40/40 (100.0%) |
 
-Mean detection time: 0.017 ms per message.
+Mean detection time: 0.010 ms per message.

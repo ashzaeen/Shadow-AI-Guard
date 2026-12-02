@@ -20,11 +20,12 @@ export function showBanner(doc: Document, o: BannerOptions): () => void {
   const root = host.attachShadow({ mode: "closed" });
   const style = doc.createElement("style");
   style.textContent = `
-    .box{position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;font:14px/1.4 system-ui,sans-serif;
+    :host{color-scheme:light}
+    .box{color-scheme:light;position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;font:14px/1.4 system-ui,sans-serif;
       background:#fff;color:#1c1b1f;border:1px solid #ddd;border-left:6px solid ${COLORS[o.kind]};
       border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:12px 14px}
     .t{font-weight:600;margin-bottom:4px}.d{margin-bottom:8px}.f{font-size:11px;color:#666;margin-top:6px}
-    button{font:inherit;margin-right:8px;padding:4px 10px;border-radius:6px;border:1px solid #888;background:#f4f4f4;cursor:pointer}
+    button{font:inherit;margin-right:8px;padding:4px 10px;border-radius:6px;border:1px solid #888;background:#f4f4f4;color:#1c1b1f;cursor:pointer}
     button.p{background:${COLORS[o.kind]};color:#fff;border-color:${COLORS[o.kind]}}`;
   const box = doc.createElement("div");
   box.className = "box";

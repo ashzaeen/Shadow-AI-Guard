@@ -56,7 +56,7 @@ export default function SetupWizard() {
     <main className="wiz">
       <header>
         <div>
-          <h1>Setup Guide</h1>
+          <h1 className="brand"><img src="/logo.svg" alt="" width={38} height={38} />Setup Guide</h1>
           <p className="muted">Four short steps. You can come back to this page any time.</p>
         </div>
         <a href="/">Back to Dashboard</a>

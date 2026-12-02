@@ -137,7 +137,7 @@ export default function Dashboard() {
     <main>
       <header>
         <div>
-          <h1>Shadow AI Guard</h1>
+          <h1 className="brand"><img src="/logo.svg" alt="" width={38} height={38} />Shadow AI Guard</h1>
           <p className="muted">Monitors the data, not the person. Reports contain counts only: no content, no names, and small groups are hidden.</p>
         </div>
         <div className="controls">

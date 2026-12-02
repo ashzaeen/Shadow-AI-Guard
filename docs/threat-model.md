@@ -39,6 +39,6 @@
 
 **Transport:** the demo uses plain HTTP to localhost. A real deployment needs HTTPS, authentication of extension installs, and rate limiting on ingest.
 
-**Site fragility:** third-party chat UIs change (ChatGPT moved its chat box while this was built). Adapters try last-known selectors, then find the chat box and nearest "Send" button semantically. Verified on live ChatGPT and Gemini pages while signed out; Claude and signed-in layouts are verified only against fixtures. If detection of the chat box fails, the guard silently does nothing, which is a fail-open risk. Treat a site as unprotected until `npm run e2e:live` passes for it.
+**Site fragility:** third-party chat UIs change (ChatGPT moved its chat box while this was built). Adapters try last-known selectors, then find the chat box and nearest "Send" button semantically. Verified on live ChatGPT and Gemini pages while signed out, and by hand on a signed-in Claude page; other signed-in layouts are verified only against fixtures. If detection of the chat box fails, the guard silently does nothing, which is a fail-open risk. Treat a site as unprotected until `npm run e2e:live` passes for it.
 
 **Restoration is page-wide:** placeholders are restored anywhere outside editable fields (so the employee sees their own values in the transcript). Elements marked `data-shadowguard-ignore` are exempt.

@@ -47,3 +47,5 @@ code { background:#f0eee9; padding:1px 6px; border-radius:4px; font-size:13px; }
 .ok { color:var(--redact); } .callout { background:#fff7e0; border:1px solid #ecd48a; padding:10px 14px; border-radius:8px; }
 .status { margin:12px 0; padding:12px 14px; border-radius:8px; background:#f0eee9; font-weight:600; } .status.good { background:#e3f1e8; color:var(--redact); }
 .nav { display:flex; justify-content:space-between; margin-top:18px; border-top:1px solid var(--line); padding-top:14px; }
+
+.brand { display:flex; align-items:center; gap:10px; }

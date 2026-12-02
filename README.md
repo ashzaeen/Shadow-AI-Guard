@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.svg" alt="Shadow AI Guard" width="420">
+</p>
+
 # Shadow AI Guard
 
 **A privacy-preserving browser extension and admin dashboard that keeps sensitive company data out of public AI tools.** It spots personal data, secrets and source code in a prompt before it reaches ChatGPT, Claude or Gemini, then warns, redacts or blocks it according to company policy. All detection runs in the browser, and only metadata about each event is ever logged, never the content itself.
@@ -75,6 +79,25 @@ Open the practice chat at <http://localhost:3000/sandbox/index.html>. It is a **
   </tr>
 </table>
 
+### Live on Real AI Sites
+
+The same extension on the real pages, using fake data (ChatGPT and Gemini signed out; Claude signed in, cropped to the chat). Left: a message with an email address is sent, and the provider only receives a placeholder. Right: a pasted key is blocked on top of the restored conversation.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/chatgpt-redact.png" alt="ChatGPT: personal data replaced before sending, reply restored"><br><sub><b>ChatGPT.</b> Redacted before sending; the reply shows the real value again.</sub></td>
+    <td><img src="docs/screenshots/chatgpt-block.png" alt="ChatGPT: pasted secret blocked"><br><sub><b>ChatGPT.</b> A pasted secret is blocked.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/claude-redact.png" alt="Claude: personal data replaced before sending, reply restored"><br><sub><b>Claude.</b> Redacted before sending; the reply shows the real value again.</sub></td>
+    <td><img src="docs/screenshots/claude-block.png" alt="Claude: pasted secret blocked"><br><sub><b>Claude.</b> A pasted secret is blocked.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/gemini-redact.png" alt="Gemini: personal data replaced before sending, reply restored"><br><sub><b>Gemini.</b> Redacted before sending; the reply shows the real value again.</sub></td>
+    <td><img src="docs/screenshots/gemini-block.png" alt="Gemini: pasted secret blocked"><br><sub><b>Gemini.</b> A pasted secret is blocked.</sub></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Local detection** - three categories, all found in the browser so raw text never leaves the employee's machine:
@@ -131,7 +154,7 @@ The extension talks to `http://localhost:3000` by default. To point it at anothe
 
 - **One layer of protection, not a guarantee.** Detection is rule-based (patterns, checksums, entropy, heuristics), so it will miss some things and occasionally flag harmless text. Known misses include obfuscated emails, SSNs written without separators, names and street addresses, lowercase SQL, very short code snippets, and sensitive figures written in plain prose. See [`docs/threat-model.md`](docs/threat-model.md).
 - **Scope:** browser use only. Desktop apps, mobile devices and API usage are not covered, and a user can turn the extension off. It is deliberately visible and not tamper-proof.
-- **Site adapters:** AI sites change their pages (ChatGPT's box already moved once while this was built). So the extension does not depend on exact selectors: it tries the last known ones, then finds the chat box and its nearest "Send" button by meaning ([`extension/src/adapters.ts`](extension/src/adapters.ts)). Verified on the live ChatGPT and Gemini pages while signed out (`npm run e2e:live`). **Claude and signed-in layouts have only been checked against test fixtures**, so run `npm run e2e:live` after signing in if you rely on them. Restoration of redacted values on a real site is cosmetic: if a site redraws its replies, you may see the placeholder instead.
+- **Site adapters:** AI sites change their pages (ChatGPT's box already moved once while this was built). So the extension does not depend on exact selectors: it tries the last known ones, then finds the chat box and its nearest "Send" button by meaning ([`extension/src/adapters.ts`](extension/src/adapters.ts)). Verified on the live ChatGPT and Gemini pages while signed out (`npm run e2e:live`), and checked by hand on a signed-in Claude page (redaction on send, restore in the reply, and a blocked paste). **Other signed-in layouts have only been checked against test fixtures**, so run `npm run e2e:live` after signing in if you rely on them. Restoration of redacted values on a real site is cosmetic: if a site redraws its replies, you may see the placeholder instead.
 - **Evaluation numbers are a regression guard, not proof.** [`eval/results.md`](eval/results.md) measures the detector on synthetic data written by the same authors, so it shows agreement with our own assumptions rather than real-world accuracy.
 - **Aggregates can still reveal something.** Hiding small groups does not stop every inference, for example when exactly one bucket is hidden and the total is shown. Details are in the threat model.
 - **The demo uses plain HTTP to localhost.** A real deployment needs HTTPS, authentication of extension installs and rate limiting on ingest.

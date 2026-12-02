@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Shadow AI Guard">
+  <defs>
+    <linearGradient id="sg-shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f7a5b"/>
+      <stop offset="1" stop-color="#17392a"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 5 113 21v37c0 33-20 55-49 65C35 113 15 91 15 58V21Z" fill="url(#sg-shield)"/>
+  <path d="M64 11 107 25v33c0 29-17 48-43 57-26-9-43-28-43-57V25Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+  <rect x="34" y="36" width="38" height="10" rx="5" fill="#fff"/>
+  <rect x="34" y="57" width="60" height="15" rx="4" fill="#0a1d15" stroke="#fff" stroke-width="3"/>
+  <rect x="34" y="83" width="48" height="10" rx="5" fill="#fff"/>
+</svg>
