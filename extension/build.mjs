@@ -17,6 +17,16 @@ await build({
   define: { __DASHBOARD_URL__: JSON.stringify(origin) },
   logLevel: "info",
 });
+// The hosted test sandbox loads a built-in copy of the guard (see src/demo.ts) so the demo works without the extension.
+await build({
+  entryPoints: ["src/demo.ts"],
+  bundle: true,
+  format: "iife",
+  target: "es2020",
+  outfile: "../dashboard/public/sandbox/demo-guard.js",
+  minify: true,
+  logLevel: "info",
+});
 cpSync("public", "dist", { recursive: true });
 
 // Point the manifest at the same dashboard (only that one origin is ever added).

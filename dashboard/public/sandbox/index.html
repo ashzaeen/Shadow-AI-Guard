@@ -20,7 +20,9 @@
 <body>
 <div class="wrap">
   <h1>Mock AI Chat</h1>
-  <p class="sub">A fake assistant for testing Shadow AI Guard. Use fake data only. Nothing here leaves your machine.</p>
+  <p class="sub">A fake assistant for testing Shadow AI Guard. Use fake data only. The only thing sent to the server is a count of what was found, never the text.</p>
+  <p class="sub" id="guard-status" data-shadowguard-ignore style="font-weight:600;color:#1f4d3a">Loading Guard…</p>
+  <p class="sub"><a href="/">Change the rules in the dashboard</a> and try the same message again. Changes apply within seconds.</p>
   <div class="chat">
     <div id="log"></div>
     <textarea id="prompt" rows="4" placeholder="Type or paste a message. Enter sends, Shift+Enter adds a line."></textarea>
@@ -32,6 +34,7 @@
     <div id="received" data-shadowguard-ignore><span class="hint">Nothing yet.</span></div>
   </div>
 </div>
+<script src="/sandbox/demo-guard.js" defer></script>
 <script>
   const prompt = document.getElementById("prompt");
   const log = document.getElementById("log");

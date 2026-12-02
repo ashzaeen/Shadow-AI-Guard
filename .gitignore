@@ -16,3 +16,4 @@ trailer/out
 .env*
 
 *.local.txt
+dashboard/public/sandbox/demo-guard.js

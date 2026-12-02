@@ -1,17 +1,33 @@
 import { chromium } from "playwright-core";
-import { mkdirSync, rmSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { unzipSync } from "fflate";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const EXT = join(here, "..", "extension", "dist");
+let EXT = join(here, "..", "extension", "dist");
 const CHROME = process.env.CHROME_PATH || chromium.executablePath();
 const SHOTS = join(here, ".shots");
 const PROFILE = join(tmpdir(), "sg-e2e-walkthrough");
 rmSync(PROFILE, { recursive: true, force: true });
 mkdirSync(SHOTS, { recursive: true });
-const BASE = "http://localhost:3000";
+// Hosted mode: SHADOWGUARD_URL=https://your-site ADMIN_TOKEN_VALUE=... node e2e/walkthrough.mjs
+// Downloads the extension from that site (like a real user would), signs in as admin, and restores the default policy at the end.
+const HOSTED = Boolean(process.env.SHADOWGUARD_URL);
+const BASE = (process.env.SHADOWGUARD_URL || "http://localhost:3000").replace(/\/+$/, "");
+const ADMIN = process.env.ADMIN_TOKEN_VALUE ? { "x-admin-token": process.env.ADMIN_TOKEN_VALUE } : {};
+if (HOSTED) {
+  const zip = new Uint8Array(await (await fetch(BASE + "/downloads/shadow-ai-guard-extension.zip")).arrayBuffer());
+  const dir = join(tmpdir(), "sg-e2e-hosted-ext"); rmSync(dir, { recursive: true, force: true });
+  for (const [name, data] of Object.entries(unzipSync(zip))) {
+    if (!data.length) continue;
+    const out = join(dir, name); mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, data);
+  }
+  EXT = join(dir, "shadow-ai-guard-extension");
+}
+const healthCount = async () => (await (await fetch(BASE + "/api/health")).json()).events;
+const eventsBefore = HOSTED ? await healthCount() : 0;
 const EMAIL = "jane.doe@example.com";
 const CARD = "4111 1111 1111 1111";
 const AWS = "AKIAIOSFODNN7EXAMPLE";
@@ -101,7 +117,7 @@ check("paste of a secret is blocked", !(await page.inputValue("#prompt")).includ
 
 // 6. admin changes policy -> extension follows after reload
 const put = async (actions, markers = []) => (await fetch(BASE + "/api/policy", {
-  method: "PUT", headers: { "content-type": "application/json" },
+  method: "PUT", headers: { "content-type": "application/json", ...ADMIN },
   body: JSON.stringify({ version: 1, actions, markers, minGroupSize: 5 }),
 })).status;
 check("admin policy update accepted", (await put({ personal: "block", secret: "block", code: "warn" }, ["project falcon"])) === 200);
@@ -130,15 +146,23 @@ check("events recorded locally for the transparency page", recent.length >= 5, `
 check("every local event has exactly the 7 metadata fields", recent.every((e) => Object.keys(e).sort().join() === "action,category,count,site,subtype,ts,userId"));
 const blob = JSON.stringify(recent);
 check("no event contains the email, card or key", !blob.includes("jane") && !blob.includes("4111") && !blob.includes("AKIA") && !blob.toLowerCase().includes("falcon"));
-const stats = await (await fetch(BASE + "/api/stats?days=1")).json();
+const stats = await (await fetch(BASE + "/api/stats?days=1", { headers: ADMIN })).json();
 check("backend suppresses reports when fewer than k users (1 user here)", stats.totalEvents === null && stats.byDay.length === 0, JSON.stringify(stats).slice(0, 80));
-const { DatabaseSync } = process.getBuiltinModule("node:sqlite");
-const db = new DatabaseSync(process.env.SHADOWGUARD_DB);
-const cols = db.prepare("pragma table_info(events)").all().map((c) => c.name).join(",");
-const n = db.prepare("select count(*) c from events").get().c;
-check("backend stored events", n >= 5, `${n} rows`);
-check("backend table has no content column", cols === "id,ts,site,category,subtype,action,count,user_id", cols);
-db.close();
+if (HOSTED) {
+  const after = await healthCount();
+  check("hosted database stored the extension's events", after - eventsBefore >= 5, `${eventsBefore} -> ${after}`);
+  const h = await (await fetch(BASE + "/api/health")).json();
+  check("hosted storage is Postgres and admin is protected", h.storage === "postgres" && h.adminProtected === true, JSON.stringify(h));
+  check("admin reports reject a missing token", (await fetch(BASE + "/api/stats")).status === 401);
+} else {
+  const { DatabaseSync } = process.getBuiltinModule("node:sqlite");
+  const db = new DatabaseSync(process.env.SHADOWGUARD_DB);
+  const cols = db.prepare("pragma table_info(events)").all().map((c) => c.name).join(",");
+  const n = db.prepare("select count(*) c from events").get().c;
+  check("backend stored events", n >= 5, `${n} rows`);
+  check("backend table has no content column", cols === "id,ts,site,category,subtype,action,count,user_id", cols);
+  db.close();
+}
 
 // 8. transparency page
 if (extId) {
@@ -158,6 +182,10 @@ await sleep(1500);
 await d.screenshot({ path: join(SHOTS, "5-dashboard.png"), fullPage: true });
 check("dashboard shows small-group notice for a single user", (await d.innerText("body")).includes("Fewer than 5 people"));
 
+if (HOSTED) {
+  const st = await put({ personal: "redact", secret: "block", code: "warn" }, []);
+  check("default policy restored after the test", st === 200);
+}
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
 await sleep(4000);
