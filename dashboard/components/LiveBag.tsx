@@ -7,8 +7,8 @@ import { Icon, StateBadge } from "./ui";
 type Mode = "redact" | "block" | "warn";
 const SAMPLE = "Email jane.doe@example.com about the unpaid invoice. Card on file: 4111 1111 1111 1111.";
 const ADD: Array<[string, string]> = [
-  ["Add an API Key", " Our key is AKIAIOSFODNN7EXAMPLE."],
-  ["Add Some Code", "\nfunction total(items) {\n  const sum = items.reduce((a, b) => a + b.price, 0);\n  return sum;\n}"],
+  ["Add a Key", " Our key is AKIAIOSFODNN7EXAMPLE."],
+  ["Add Code", "\nfunction total(items) {\n  const sum = items.reduce((a, b) => a + b.price, 0);\n  return sum;\n}"],
 ];
 
 const policyFor = (m: Mode): Policy => ({ version: 1, actions: { personal: m, secret: m, code: m }, markers: [], minGroupSize: 5 });
@@ -97,12 +97,8 @@ export default function LiveBag() {
             </div>
           )}
           {!clean && action === "warn" && sentAnyway && <div className="bag-out">{text}</div>}
-        </div>
-      </div>
-
-      <div className="bag-foot">
-        <div className="tag" aria-label="Custody log entry">
-          <div className="tag-title"><span>Custody Log Entry</span>{action ? <StateBadge action={action} /> : <StateBadge action="allow" />}</div>
+          <div className="tag" style={{ marginTop: 14 }} aria-label="Custody log entry">
+          <div className="tag-title"><span>Custody Log</span>{action ? <StateBadge action={action} /> : <StateBadge action="allow" />}</div>
           {clean ? (
             <p className="tag-empty">Nothing sensitive found. The message passes untouched and is not logged.</p>
           ) : (
@@ -114,10 +110,10 @@ export default function LiveBag() {
             </dl>
           )}
         </div>
-        <p className="small muted" style={{ maxWidth: "28ch" }}>
-          This is the real detector and policy code, running in this page. Nothing you type here is sent anywhere.
-        </p>
+        <p className="small muted" style={{ marginTop: 10 }}>The real detector and policy code, running in this page. Nothing you type here is sent anywhere.</p>
+        </div>
       </div>
+
     </div>
   );
 }

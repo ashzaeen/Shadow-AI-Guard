@@ -16,7 +16,7 @@ export function Bars({ title, buckets, k }: { title: string; buckets: Bucket[]; 
             <span>{label(b.key)}</span>
             <div className="bar-track">
               {b.suppressed
-                ? <div className="bar-hidden" title={`Hidden: Fewer Than ${k} People`}>Hidden (&lt;{k} People)</div>
+                ? <div className="bar-hidden" title={`Hidden: Fewer Than ${k} People`}>Hidden (&lt;{k})</div>
                 : <div className="bar-fill" style={{ width: `${(100 * (b.count ?? 0)) / max}%` }} />}
             </div>
             <span className="bar-n">{b.suppressed ? "-" : b.count}</span>
