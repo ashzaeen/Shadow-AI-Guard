@@ -456,3 +456,39 @@ code { font-size: max(13px, 0.86em); }
 }
 .bag .row { gap: 8px; flex-wrap: wrap; }
 .bag .btn.small { padding: 6px 11px; }
+
+/* ---------- Section scale: calmer headings, tighter rhythm ---------- */
+.h2 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); line-height: 1.12; font-stretch: 106%; }
+.section { padding-top: var(--s-8); }
+.section-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-6); margin-bottom: var(--s-6); align-items: start; }
+.section-head p { font-size: var(--t-md); }
+.chain-row { padding: var(--s-4) 0; grid-template-columns: 48px minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); }
+.chain-n { font-size: var(--t-xl); }
+.chain-row h3 { font-size: var(--t-lg); }
+.outcomes { gap: var(--s-4); }
+.outcome { padding: var(--s-4) var(--s-5); gap: var(--s-5); }
+.outcome h3 { font-size: var(--t-xl); margin: var(--s-1) 0; }
+.outcome-demo { font-size: var(--t-sm); line-height: 1.65; }
+.band-seal { margin-top: var(--s-8); }
+.band-seal .in { padding: var(--s-7) 0; }
+.footer { margin-top: var(--s-8); }
+@media (max-width: 880px) { .section-head { grid-template-columns: 1fr; gap: var(--s-3); } }
+@media (min-width: 1700px) { .h2 { font-size: 2.1rem; } }
+
+/* ---------- Laptop scale (1000px to 1699px): everything one step smaller and denser ---------- */
+@media (min-width: 1000px) and (max-width: 1699px) {
+  html { font-size: 90%; }
+  :root { --page: 1120px; --s-5: 20px; --s-6: 24px; --s-7: 36px; --s-8: 48px; --s-9: 64px; }
+  .btn { min-height: 40px; padding: 8px 16px; }
+  .btn.small { min-height: 34px; }
+  .section { padding-top: var(--s-8); }
+  .section-head { margin-bottom: var(--s-5); }
+  .chain-row { padding: 12px 0; gap: var(--s-4); }
+  .outcome { padding: var(--s-3) var(--s-4); gap: var(--s-4); }
+  .outcome h3 { font-size: var(--t-lg); }
+  .never li { padding: 8px 12px; }
+  .limit { padding: 12px 0; }
+  .band-seal .in { padding: var(--s-6) 0; }
+  .footer-in { padding: var(--s-7) 0 var(--s-5); }
+  .hero { padding: var(--s-6) 0 var(--s-7); }
+}
