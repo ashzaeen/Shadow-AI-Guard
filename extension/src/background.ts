@@ -1,6 +1,8 @@
 import { DEFAULT_POLICY, parsePolicy, validateEvent, type Policy, type ShadowEvent } from "@shadowguard/policy";
 
-const DEFAULT_BACKEND = "http://localhost:3000";
+// Set at build time (DASHBOARD_URL); local builds talk to the local dashboard.
+declare const __DASHBOARD_URL__: string | undefined;
+const DEFAULT_BACKEND = typeof __DASHBOARD_URL__ === "string" ? __DASHBOARD_URL__ : "http://localhost:3000";
 const RECENT_MAX = 50;
 const OUTBOX_MAX = 200;
 

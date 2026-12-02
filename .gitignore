@@ -9,3 +9,10 @@ dashboard/public/downloads
 *.log
 *.tsbuildinfo
 Honors Project Proposal*.pdf
+
+trailer/out
+
+.vercel
+.env*
+
+*.local.txt

@@ -8,6 +8,6 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   if (!isAdmin(req)) return unauthorized();
   const days = Math.min(Math.max(Number(new URL(req.url).searchParams.get("days")) || 30, 1), 365);
-  const events = eventsSince(Date.now() - days * 86_400_000);
-  return Response.json(aggregate(events, loadPolicy().minGroupSize));
+  const events = await eventsSince(Date.now() - days * 86_400_000);
+  return Response.json(aggregate(events, (await loadPolicy()).minGroupSize));
 }

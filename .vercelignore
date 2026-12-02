@@ -1,0 +1,10 @@
+trailer
+docs
+e2e
+*.mp4
+.git
+.env*
+*.local.txt
+node_modules
+.next
+*.db

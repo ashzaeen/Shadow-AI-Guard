@@ -141,7 +141,18 @@ Requires Node.js 22.13 or newer (the dashboard uses Node's built-in `node:sqlite
    Events and the policy are stored in `dashboard/shadowguard.db`, created on first use. Set `SHADOWGUARD_DB` to use a different path.
 5. **Protect the admin views (recommended beyond local demos).** Set `ADMIN_TOKEN` before starting the dashboard. The policy editor and reports then require that token, which you enter in the dashboard's Admin Token field. Without it they are open.
 
-The extension talks to `http://localhost:3000` by default. To point it at another backend, set `backendUrl` in the extension's `chrome.storage.local` and update `host_permissions` in `extension/public/manifest.json`, then rebuild.
+The extension talks to `http://localhost:3000` by default. To point it at another dashboard, build it with `DASHBOARD_URL` set (for example `DASHBOARD_URL=https://your-site.vercel.app npm run package:extension`). That address is baked into the extension and is the only extra site its manifest permits.
+
+### Deploy on Vercel
+
+The dashboard also runs on Vercel, backed by a hosted Postgres database (the local SQLite file does not persist on serverless).
+
+1. Import the repo in Vercel and set **Root Directory** to `dashboard` (this folder's `vercel.json` installs from the repo root).
+2. Add a Postgres database, for example **Neon** from the Vercel Marketplace. Setting `DATABASE_URL` switches storage from SQLite to Postgres automatically.
+3. Set `ADMIN_TOKEN` (required on a public site; without it the policy and reports are open).
+4. Deploy. On Vercel the build bakes the production domain into the downloadable extension zip, so the Setup Guide's download reports to your site.
+
+Note that the event intake endpoint is public by design (extensions post to it) and only accepts the strict metadata schema. The built-in rate limit is best effort; add a Vercel Firewall rate-limit rule for real use. See the [threat model](docs/threat-model.md).
 
 ## Costs and data
 

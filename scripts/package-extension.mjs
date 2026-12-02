@@ -11,7 +11,10 @@ const extDir = join(root, "extension");
 const outArg = process.argv.indexOf("--out");
 const out = outArg > -1 ? process.argv[outArg + 1] : join(root, "dashboard", "public", "downloads", "shadow-ai-guard-extension.zip");
 
-execFileSync(process.execPath, ["build.mjs"], { cwd: extDir, stdio: "inherit" });
+// On Vercel, bake the production domain into the extension so the downloadable zip reports to the hosted dashboard.
+const env = { ...process.env };
+if (!env.DASHBOARD_URL && env.VERCEL_PROJECT_PRODUCTION_URL) env.DASHBOARD_URL = `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
+execFileSync(process.execPath, ["build.mjs"], { cwd: extDir, stdio: "inherit", env });
 
 const dist = join(extDir, "dist");
 const folder = "shadow-ai-guard-extension"; // unzips into one folder, which is what "Load unpacked" needs
