@@ -177,6 +177,7 @@ if (extId) {
 
 // 9. dashboard view
 const d = await ctx.newPage();
+if (process.env.ADMIN_TOKEN_VALUE) await d.addInitScript((t) => sessionStorage.setItem("sg-token", t), process.env.ADMIN_TOKEN_VALUE);
 await d.goto(BASE);
 await sleep(1500);
 await d.screenshot({ path: join(SHOTS, "5-dashboard.png"), fullPage: true });
