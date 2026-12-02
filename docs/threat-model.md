@@ -23,7 +23,7 @@
 | Backend down | Extension falls back to the last cached policy, then the safe default (secrets blocked, personal redacted); events queue locally and retry |
 | Admin API abuse | Optional `ADMIN_TOKEN` protects policy writes and stats |
 
-## Known weaknesses (be honest in the paper)
+## Known weaknesses
 
 **Detection misses** (probed; regex-based tool, no ML/NER): obfuscated emails ("jane dot doe at example dot com"), SSNs without separators or with spaces, names and street addresses, lowercase SQL, very short code snippets, secrets split across lines, customer or financial figures in prose, and any non-English patterns. **False negatives are expected.**
 

@@ -192,7 +192,7 @@ eval/          Synthetic evaluation and results
 scripts/       Install wizard (setup.mjs) and extension packager
 e2e/           Real-browser tests (sandbox walkthrough, install journey, live AI sites)
 Setup.cmd      Double-click installer for Windows (setup.sh for Mac and Linux)
-docs/          Threat model, ethics paper outline, screenshots, download buttons
+docs/          Threat model, screenshots, download buttons
 ```
 
 ## License
